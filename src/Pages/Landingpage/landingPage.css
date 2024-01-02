@@ -1,0 +1,49 @@
+.add_navigationMenu {
+  visibility: visible;
+}
+.remove_navigationMenu {
+  visibility: hidden;
+}
+
+/* styles for navigation menu toggleCheckbox */
+.menuButton {
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 12%;
+  cursor: pointer;
+  color: #090909;
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  transition: all 0.3s;
+}
+
+#navMenuCheckBox {
+  -webkit-appearance: none;
+  visibility: hidden;
+  display: none;
+}
+
+.menuButton span {
+  width: 30px;
+  height: 4px;
+  background: black;
+  border-radius: 100px;
+  transition: 0.3s ease;
+}
+
+input[type]:checked ~ span.top {
+  transform: translateY(290%) rotate(45deg);
+  width: 30px;
+}
+
+input[type]:checked ~ span.bot {
+  transform: translateY(-270%) rotate(-45deg);
+  width: 30px;
+}
+
+input[type]:checked ~ span.mid {
+  transform: translateX(-20px);
+  opacity: 0;
+}
