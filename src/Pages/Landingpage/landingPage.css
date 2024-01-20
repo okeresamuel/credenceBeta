@@ -1,10 +1,3 @@
-.add_navigationMenu {
-  visibility: visible;
-}
-.remove_navigationMenu {
-  visibility: hidden;
-}
-
 /* styles for navigation menu toggleCheckbox */
 .menuButton {
   justify-content: center;

@@ -1,9 +1,11 @@
 import PropTypes from "prop-types";
-const Checkbox = ({ label, value, name, handleChange, id, label_Styles }) => {
+import { twMerge } from "tailwind-merge";
+const Checkbox = ({ label, value, name, handleChange, id, className }) => {
   return (
-    <label className={label_Styles} htmlFor={id}>
+    <label className={twMerge(className)} htmlFor={id}>
       <input
         type="checkbox"
+        className={twMerge(className)}
         name={name}
         value={value}
         id={id}
@@ -17,9 +19,9 @@ const Checkbox = ({ label, value, name, handleChange, id, label_Styles }) => {
 Checkbox.propTypes = {
   label: PropTypes.string,
   name: PropTypes.string,
-  label_Styles: PropTypes.string,
+  className: PropTypes.string,
   id: PropTypes.string,
   handleChange: PropTypes.func,
-  value: PropTypes.bool,
+  value: PropTypes.string,
 };
 export default Checkbox;

@@ -56,8 +56,12 @@ const LandingPage = () => {
         >
           <Button text={"AboutUs"} />
           <Button text={"Estates"} />
-          <Button text={"Login"} />
-          <Button text={"Create Account"} />
+          <Link to={"/login"}>
+            <Button text={"Login"} />
+          </Link>
+          <Link to={"/register"}>
+            <Button text={"Create Account"} />
+          </Link>
         </div>
 
         <label className="menuButton sm:flex hidden" htmlFor="navMenuCheckBox">
@@ -84,7 +88,7 @@ const LandingPage = () => {
           </Reveal>
           <Reveal>
             <h1
-              className={`text-[#DB004F] break-words transition-opacity duration-1000 ease-in-out uppercase font-Abyssinica text-[8vw] sm:text-[14vw] sm320:text-[45px] font-bold`}
+              className={`text-[#DB004F] md:w-max break-words transition-opacity duration-1000 ease-in-out uppercase font-Abyssinica text-[8vw] sm:text-[14vw] sm320:text-[45px] font-bold`}
             >
               {text}
             </h1>
@@ -100,9 +104,7 @@ const LandingPage = () => {
           <Link to={"/waitlist"} className="inline">
             <Button
               text={"Get Started"}
-              styles={
-                "bg-[#000000] text-[#fff] py-[16px] h-[64] w-[208px] rounded-full"
-              }
+              className={"bg-[#000000] text-[#fff] py-[16px] h-[64] w-[208px]"}
             />
           </Link>
         </Reveal>
@@ -133,8 +135,8 @@ const LandingPage = () => {
               <Link to={"/waitlist"}>
                 <Button
                   text={"Get Started"}
-                  styles={
-                    "bg-[#000000] text-[#fff] mt-4 py-[16px] h-[64] w-[208px] rounded-full"
+                  className={
+                    "bg-[#000000] text-[#fff] mt-4 py-[16px] h-[64] w-[208px]"
                   }
                 />
               </Link>
@@ -156,7 +158,7 @@ const LandingPage = () => {
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
-                <p className="sm:text-[9vw] sm935_and_md673:text-[6vw] sm935_and_md673:w-[max-content] font-bold text-[54px]">
+                <p className="sm:text-[9vw] sm935_and_md673:text-[6vw] sm935_and_md673:w-[max-content] w-max font-bold text-[54px]">
                   Property Manager
                 </p>
               </div>
@@ -174,8 +176,8 @@ const LandingPage = () => {
               <Link to={"/waitlist"}>
                 <Button
                   text={"Get Started"}
-                  styles={
-                    "bg-[#000000] text-[#fff] mt-4 py-[16px] h-[64] w-[208px] rounded-full"
+                  className={
+                    "bg-[#000000] text-[#fff] mt-4 py-[16px] h-[64] w-[208px]"
                   }
                 />
               </Link>
@@ -215,8 +217,8 @@ const LandingPage = () => {
               <Link to={"/waitlist"}>
                 <Button
                   text={"Get Started"}
-                  styles={
-                    "bg-[#000000] text-[#fff] mt-4 py-[16px] h-[64] w-[208px] rounded-full"
+                  className={
+                    "bg-[#000000] text-[#fff] mt-4 py-[16px] h-[64] w-[208px]"
                   }
                 />
               </Link>

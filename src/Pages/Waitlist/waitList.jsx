@@ -4,9 +4,10 @@ import Button from "../../Components/Button/button";
 import PhoneInput from "react-phone-input-2";
 import { useEffect, useReducer } from "react";
 import Checkbox from "../../Components/Checkbox/checkBox";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import axios from "axios";
 import {
   INITIAL_WAITLIST_INPUT_STATE,
   WAITLIST_INPUT_Reducer,
@@ -16,10 +17,9 @@ import "react-phone-input-2/lib/style.css";
 import "./waitList.css";
 
 const WaitList = () => {
-  const [submitted, setSubmitted] = useState();
   const [checkBoxError, setCheckBoxError] = useState(false);
-  const [phoneNumberError, setPhoneNumberError] = useState(false);
   const [userHaveSubmitted, setUserHaveSubmitted] = useState(false);
+  const navigate = useNavigate();
 
   const [state, dispatch] = useReducer(
     WAITLIST_INPUT_Reducer,
@@ -35,32 +35,65 @@ const WaitList = () => {
   }
 
   function handleValidation(event) {
+    event.preventDefault();
+
+    if (state.phoneNumber.slice(3).length < 10) {
+      toast.error("Phone number should not be less than 10 digits", {
+        style: {
+          border: "1px solid #232127",
+          padding: "16px",
+          color: "#fff",
+          backgroundColor: "#222327",
+        },
+      });
+      return;
+    }
+
     // checkbox validations
     const { Manager, Tenant, PropertyOwner } = state.identity;
     if (!Manager && !Tenant && !PropertyOwner) {
-      event.preventDefault();
       setCheckBoxError(true);
+      toast.error("Please select an identity", {
+        style: {
+          border: "1px solid #232127",
+          padding: "16px",
+          color: "#fff",
+          backgroundColor: "#222327",
+        },
+      });
+      return;
     } else {
       setCheckBoxError(false);
-      setSubmitted(true);
     }
 
-    //Phone number validations
-    if (state.phoneNumber.slice(3).length < 10) {
-      event.preventDefault();
-      setPhoneNumberError(true);
-    } else {
-      setPhoneNumberError(false);
-      return;
-    }
-    phoneNumberError &&
-      toast.error("Phone number should not be less than 10 digits");
+    axios
+      .post(event.target.action, new FormData(event.target), {
+        headers: {
+          Accept: "application/json, text/plain, /",
+          "Content-Type": "multipart/form-data",
+        },
+        timeout: 2000,
+        timeoutErrorMessage: "Request TimedOut",
+      })
+      .catch((error) => {
+        if (error.message === "Request TimedOut") {
+          toast.error("Request TimedOut", {
+            style: {
+              border: "1px solid #232127",
+              padding: "16px",
+              color: "#fff",
+              backgroundColor: "#222327",
+            },
+          });
+        } else {
+          console.warn(
+            "Google policy: We could not retrieve a status codes due to cors policy"
+          );
+          navigate("./notification");
+          localStorage.setItem("submitted", true);
+        }
+      });
   }
-
-  const navigateIfSubmited = () => {
-    localStorage.setItem("submitted", true);
-    submitted ? (window.location = "./waitlist/notification") : "";
-  };
 
   useEffect(() => {
     let haveUserSubmitted = localStorage.getItem("submitted");
@@ -68,7 +101,7 @@ const WaitList = () => {
   }, []);
 
   return (
-    <div className="bg-cover bg-center h-[100vh] bg-waitlist-bg overflow-hidden">
+    <div className="bg-cover bg-center h-[100vh] bg-waitlist-bg overflow-auto">
       <Link to={"/"}>
         <img
           src={credenceLogoLarge}
@@ -79,20 +112,19 @@ const WaitList = () => {
 
       {/* form */}
       <form
+        id="hidden_iframe"
+        autoComplete="off"
         onSubmit={handleValidation}
-        target="hidden_iframe"
         action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSfbbrQT7lGQEFjylDlQhSYzXgyQtURdV5b87qDj31xP4zN3BA/formResponse?pli=1"
-        method="POST"
         className="text-white flex justify-center items-center flex-col h-[90%] w-[100%] sm:w-[100%] sm:right-[5px] overflow-auto sm:h-[90%] relative pl-[24px] pr-[calc(24px-11px)] rounded text-center"
       >
         <iframe
           name="hidden_iframe"
           id="hidden_iframe"
           className="hidden"
-          onLoad={navigateIfSubmited}
         ></iframe>
         <div className="space-y-3">
-          <p className="gradiant-text font-bold text-[40px] sm:text-[30px]">
+          <p className="gradiant-text font-bold text-[40px] sm:text-[6vw]">
             Coming soon Join the waitlist
           </p>
           <p className="text-[20px] sm:text-[14px] bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-pink-400 to-blue-600">
@@ -100,9 +132,9 @@ const WaitList = () => {
           </p>
         </div>
 
-        <div className="pt-10 w-[460px] sm:w-[100%]">
-          {/* first two input container (first layer)*/}
-          <div className="flex sm:block justify-between pb-3">
+        <div className="pt-10 w-[500px] sm:w-[100%]">
+          {/* first three input container (first layer)*/}
+          <div className="flex sm:block gap-2 justify-between pb-3">
             <div className="relative">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -117,15 +149,43 @@ const WaitList = () => {
               <Input
                 handleChange={(event) => {
                   dispatch({
-                    type: "FULLNAME",
+                    type: "FIRSTNAME",
                     payload: event.target.value.trim().toLowerCase(),
                   });
                 }}
-                value={state.fullName}
-                input_placeHolder={"Full Name"}
+                value={state.firstName}
+                input_placeHolder={"First Name"}
+                input_name={"entry.181442801"}
+                input_type={"text"}
+                className={
+                  "pl-[42px] pr-0 w-[100%] focus:border-[grey] border-[1px] border-[#232127] py-3 focus:outline-none sm:mb-3 rounded bg-[#08060e]"
+                }
+              />
+            </div>
+
+            <div className="relative">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="currentColor"
+                className="absolute bottom-[16px] sm:bottom-[28px] left-[15px]"
+                viewBox="0 0 16 16"
+              >
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664z" />
+              </svg>
+              <Input
+                handleChange={(event) => {
+                  dispatch({
+                    type: "LASTNAME",
+                    payload: event.target.value.trim().toLowerCase(),
+                  });
+                }}
+                value={state.lastName}
+                input_placeHolder={"Last Name"}
                 input_name={"entry.1976004365"}
                 input_type={"text"}
-                input_Styles={
+                className={
                   "pl-[42px] pr-0 w-[100%] focus:border-[grey] border-[1px] border-[#232127] py-3 focus:outline-none sm:mb-3 rounded bg-[#08060e]"
                 }
               />
@@ -155,7 +215,7 @@ const WaitList = () => {
                 input_placeHolder={"Email"}
                 input_type={"Email"}
                 input_name={"entry.499384294"}
-                input_Styles={
+                className={
                   "pl-[42px] focus:border-[grey] pr-0 w-[100%] border-[1px] border-[#232127] focus:outline-none py-3 rounded bg-[#08060e]"
                 }
               />
@@ -214,7 +274,7 @@ const WaitList = () => {
                 label="Manager"
                 id={"Manager"}
                 value={"Manager"}
-                label_Styles={
+                className={
                   "p-2 border border-[#232127] cursor-pointer rounded sm:text-[14px] sm:grid flex gap-2"
                 }
               />
@@ -226,7 +286,7 @@ const WaitList = () => {
                 name={"entry.1277324943"}
                 id={"Tenant"}
                 value={"Tenant"}
-                label_Styles={
+                className={
                   "p-2 border border-[#232127] cursor-pointer rounded sm:grid sm:text-[14px] flex gap-2"
                 }
               />
@@ -238,7 +298,7 @@ const WaitList = () => {
                 name={"entry.1277324943"}
                 id={"Property owner"}
                 value={"Property owner"}
-                label_Styles={
+                className={
                   "p-2 border border-[#232127] cursor-pointer rounded sm:text-[14px] sm:grid flex gap-2"
                 }
               />
@@ -253,7 +313,7 @@ const WaitList = () => {
                 ? "You have already joined the waitlist!💐"
                 : "Join the waitlist!"
             }`}
-            styles={`bg-[#151319] w-full mt-5 px-5 py-3 rounded flex justify-center items-center active:bg-[#232127] ${
+            className={`bg-[#151319] w-full mt-5 px-5 py-3 rounded flex justify-center items-center active:bg-[#232127] ${
               userHaveSubmitted && "cursor-not-allowed"
             }`}
             icon={

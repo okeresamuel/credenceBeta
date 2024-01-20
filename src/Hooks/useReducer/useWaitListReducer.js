@@ -1,5 +1,6 @@
 export const INITIAL_WAITLIST_INPUT_STATE = {
-  fullName: "",
+  firstName: "",
+  lastName: "",
   email: "",
   phoneNumber: "",
   identity: {
@@ -11,10 +12,15 @@ export const INITIAL_WAITLIST_INPUT_STATE = {
 
 export const WAITLIST_INPUT_Reducer = (state, action) => {
   switch (action.type) {
-    case "FULLNAME":
+    case "FIRSTNAME":
       return {
         ...state,
-        fullName: action.payload,
+        firstName: action.payload,
+      };
+    case "LASTNAME":
+      return {
+        ...state,
+        lastName: action.payload,
       };
     case "EMAIL":
       return {

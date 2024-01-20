@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/credenceTaskBarLogo.svg" />
     <link
       rel="preload"
       as="image"
@@ -12,17 +12,20 @@
       href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Aclonica&display=swap"
       rel="stylesheet"
     />
-
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500&display=swap"
       rel="stylesheet"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <title>Credence</title>
   </head>
   <body>
     <div id="root"></div>
     <div id="model"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      document.getElementById("hidden_iframe").src =
+        "https://docs.google.com/forms/u/0/d/e/1FAIpQLSfbbrQT7lGQEFjylDlQhSYzXgyQtURdV5b87qDj31xP4zN3BA/formResponse?pli=1";
+    </script>
+    <script type="module" src="/src/main.jsx" defer></script>
   </body>
 </html>

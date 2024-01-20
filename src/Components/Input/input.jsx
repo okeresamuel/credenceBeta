@@ -1,27 +1,29 @@
 import PropTypes from "prop-types";
+import { twMerge } from "tailwind-merge";
+
 const Input = ({
   input_type,
   input_placeHolder,
-  input_Styles,
+  className,
   handleChange,
   value,
   input_id,
   input_name,
-  input_ref,
 }) => {
   return (
     <div>
       <input
-        ref={input_ref}
         name={input_name}
-        required
         value={value}
-        autoComplete="off"
         type={input_type}
+        required
         placeholder={input_placeHolder}
-        className={input_Styles}
         onChange={handleChange}
         id={input_id}
+        className={twMerge(
+          "focus:outline-none appearance-none text-[#fffeff]  bg-[#fffeff] placeholder-slate-400 px-3 py-2",
+          className
+        )}
       />
     </div>
   );
@@ -29,6 +31,7 @@ const Input = ({
 
 Input.propTypes = {
   input_name: PropTypes.string,
+  className: PropTypes.string,
   input_ref: PropTypes.any,
   icon: PropTypes.element,
   input_Styles: PropTypes.string,

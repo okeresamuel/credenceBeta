@@ -23,7 +23,7 @@ const Notification = () => {
 
         <Link to={"/"}>
           <Button
-            styles={
+            className={
               "bg-[#151319] w-full mt-5 px-5 py-3 rounded flex justify-center items-center active:bg-[#232127]"
             }
             text={"OK"}
