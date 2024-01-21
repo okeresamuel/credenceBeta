@@ -29,7 +29,7 @@ function Register() {
   }
 
   useEffect(() => {
-    console.log(data, error);
+    console.log(error);
   }, [data, error]);
 
   function atLeastOneMediumChecked(selectedMediums) {
@@ -208,7 +208,7 @@ function Register() {
                     value:
                       /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
                     message:
-                      "Password should not be less than 8 characters, should contain at least 1 uppercase letter, 1 lowercase letter, digits [0-9] special characters [@;&$%]",
+                      "Password should not be less than 8 characters, should contain at least 1 uppercase letter, 1 lowercase letter, digits [0-9] special characters [@&$%]",
                   },
                 })}
                 className={`${
