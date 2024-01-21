@@ -25,8 +25,8 @@ function Register() {
   } = useForm();
 
   function registerUser(userInfo) {
-    console.log(userInfo)
-    // sendInfo(userInfo);
+    console.log(userInfo);
+    sendInfo(userInfo);
   }
 
   useEffect(() => {
@@ -243,13 +243,15 @@ function Register() {
                 placeholder="Confirm Password"
                 name="passwordConfirm"
               />
-              <p className="text-[red]">{errors.confirmpassword?.message}</p>
+              <p className="text-[red]">{errors.passwordConfirm?.message}</p>
             </div>
 
             {/* checkbox fields */}
             <div
               className={`px-3 py-[10px] rounded border-[1px] mb-3  ${
-                errors?.role ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
+                errors?.role
+                  ? "border-[red]"
+                  : "border-[#cacaca] sm768:border-[white]"
               }`}
             >
               <p
@@ -266,7 +268,9 @@ function Register() {
               <div className="flex justify-between">
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.role ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
+                    errors?.role
+                      ? "border-[red]"
+                      : "border-[#cacaca] sm768:border-[white]"
                   }`}
                 >
                   <label htmlFor="Manager">Manager</label>
