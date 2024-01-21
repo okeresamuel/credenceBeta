@@ -25,7 +25,8 @@ function Register() {
   } = useForm();
 
   function registerUser(userInfo) {
-    sendInfo(userInfo);
+    console.log(userInfo)
+    // sendInfo(userInfo);
   }
 
   useEffect(() => {
@@ -91,7 +92,7 @@ function Register() {
             {/* firstName field */}
             <div className="pb-3 text-black">
               <input
-                {...register("firstname", {
+                {...register("firstName", {
                   required: {
                     value: true,
                     message: "First name is missing.",
@@ -115,7 +116,7 @@ function Register() {
                     ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
-                name="firstname"
+                name="firstName"
                 type="text"
                 placeholder="First Name"
               />
@@ -125,7 +126,7 @@ function Register() {
             {/* lastName field */}
             <div className="pb-3 text-black">
               <input
-                {...register("lastname", {
+                {...register("lastName", {
                   required: {
                     value: true,
                     message: "Last name is missing.",
@@ -145,7 +146,7 @@ function Register() {
                     ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
-                name="lastname"
+                name="lastName"
                 type="text"
                 placeholder="Last Name"
               />
@@ -156,7 +157,7 @@ function Register() {
             <div className="pb-3 text-black">
               <Controller
                 control={control}
-                name="phoneInput"
+                name="phoneNumber"
                 rules={{
                   required: {
                     value: true,
@@ -178,7 +179,7 @@ function Register() {
                       backgroundColor: "#fffeff",
                       transition: "ease-in",
                       border: `${
-                        errors?.phoneInput?.message ? "1px solid red" : ""
+                        errors?.phoneNumber?.message ? "1px solid red" : ""
                       }`,
                     }}
                     dropdownStyle={{
@@ -187,13 +188,13 @@ function Register() {
                     }}
                     inputStyle={{
                       border: `${
-                        errors?.phoneInput?.message ? "1px solid red" : ""
+                        errors?.phoneNumber?.message ? "1px solid red" : ""
                       }`,
                     }}
                   />
                 )}
               />
-              <p className="text-[red]">{errors?.phoneInput?.message}</p>
+              <p className="text-[red]">{errors?.phoneNumber?.message}</p>
             </div>
 
             {/* Password field */}
@@ -225,7 +226,7 @@ function Register() {
             {/* confirm password field */}
             <div className="pb-3 text-black">
               <input
-                {...register("confirmpassword", {
+                {...register("passwordConfirm", {
                   required: {
                     value: true,
                     message: "Confirm Password",
@@ -240,6 +241,7 @@ function Register() {
                 }`}
                 type="password"
                 placeholder="Confirm Password"
+                name="passwordConfirm"
               />
               <p className="text-[red]">{errors.confirmpassword?.message}</p>
             </div>
@@ -247,54 +249,54 @@ function Register() {
             {/* checkbox fields */}
             <div
               className={`px-3 py-[10px] rounded border-[1px] mb-3  ${
-                errors?.checkbox ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
+                errors?.role ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
               }`}
             >
               <p
                 className={`${
-                  errors?.checkbox
+                  errors?.role
                     ? "border-[red]"
                     : "border-[#cacaca] sm768:border-[white]"
                 } mb-2 border-b-[1px] pb-2`}
               >
-                {errors?.checkbox && (
+                {errors?.role && (
                   <p className="text-[red]">What do you identify as?</p>
                 )}
               </p>
               <div className="flex justify-between">
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.checkbox ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
+                    errors?.role ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
                   }`}
                 >
                   <label htmlFor="Manager">Manager</label>
                   <input
-                    {...register("checkbox", {
+                    {...register("role", {
                       validate: atLeastOneMediumChecked,
                     })}
                     type="checkbox"
                     label="Manager"
                     id={"Manager"}
                     value={"Manager"}
-                    name="checkbox"
+                    name="role"
                     className="relative top-[2px]"
                   />
                 </div>
 
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.checkbox
+                    errors?.role
                       ? "border-[red]"
                       : "border-[#cacaca] sm768:border-[white]"
                   }`}
                 >
                   <label htmlFor="Tenant">Tenant</label>
                   <input
-                    {...register("checkbox", {
+                    {...register("role", {
                       validate: atLeastOneMediumChecked,
                     })}
                     type="checkbox"
-                    name="checkbox"
+                    name="role"
                     label="Tenant"
                     id="Tenant"
                     value={"Tenant"}
@@ -304,7 +306,7 @@ function Register() {
 
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.checkbox
+                    errors?.role
                       ? "border-[red]"
                       : "border-[#cacaca] sm768:border-[white]"
                   }`}
@@ -313,12 +315,12 @@ function Register() {
                     Property owner
                   </label>
                   <input
-                    {...register("checkbox", {
+                    {...register("role", {
                       validate: atLeastOneMediumChecked,
                     })}
                     id="Property owner"
                     type="checkbox"
-                    name="checkbox"
+                    name="role"
                     value="Property owner"
                     className="relative top-[2px]"
                   />
