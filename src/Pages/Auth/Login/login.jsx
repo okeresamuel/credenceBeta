@@ -22,16 +22,16 @@ function Login() {
       {/* form */}
       <form
         autoComplete="off"
-        className="flex justify-start w-[100%] space-x-10 h-[100vh] items-centers"
+        className="flex justify-start w-[100%] space-x-10 sm768:space-x-0 h-[100vh] items-centers"
         onSubmit={handleSubmit(loginUser)}
       >
         <img
-          className="w-[50vw] object-cover"
+          className="w-[50vw] sm768:w-[100vw] object-cover"
           src={credenceLoginImage}
           alt=""
         />
 
-        <div className="w-[40vw] pt-5 relative">
+        <div className="w-[40vw] sm768:w-[90vw] sm768:h-[550px] sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
           <Link
             to={"/"}
             className="m-auto block text-center rounded-full cursor-pointer bg-[#f2f2f2] py-[16px] h-[64] text-[#000000] w-[180px]"
@@ -39,9 +39,9 @@ function Login() {
             Return Home
           </Link>
 
-          <div className="mt-[58px] absolute top-[50%] w-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+          <div className="mt-[58px] sm768:p-5 absolute top-[50%] w-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2">
             <h1 className="font-bold text-[52px] pb-6">Login</h1>
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <input
                 {...register("email", {
                   required: {
@@ -58,7 +58,7 @@ function Login() {
                 type="email"
                 placeholder="Email"
               />
-              <p className="text-red-600">{errors.email?.message}</p>
+              <p className="text-red-600 sm768:text-[red]">{errors.email?.message}</p>
             </div>
 
             <div>
@@ -77,7 +77,7 @@ function Login() {
                 type="password"
                 placeholder="Password"
               />
-              <p className="text-red-600">{errors.password?.message}</p>
+              <p className="text-red-600 sm768:text-[red]">{errors.password?.message}</p>
             </div>
 
             <div className="flex pt-5 pb-10 justify-between">

@@ -37,21 +37,22 @@ function Register() {
   }
 
   return (
-    <div className="h-[100vh] w-[100vw] flex flex-col relative text-[#20272c] justify-evenly items-center">
+    <div className="h-[100vh] w-[100vw] overflow-hidden sm768:overflow-y-scroll flex flex-col relative text-[#20272c] justify-evenly items-center">
       {/* form */}
       <form
         autoComplete="off"
-        className="flex w-[100%] justify-start h-[100vh] space-x-10 items-centers"
+        className="flex w-[100vw] h-[100vh] sm768:space-x-0 space-x-5 items-centers relative"
         onSubmit={handleSubmit(registerUser)}
       >
         <img
-          className="w-[50vw] object-cover"
+          className="w-[50vw] sm768:fixed h-[inherit] sm768:w-[100vw] object-cover"
           src={credenceSignupImage}
           alt=""
         />
 
-        <div className="w-[50vw] pr-4  pt-6 pb-4 overflow-y-auto  relative">
-          <div className="relative pr-5">
+        <div className="w-[50vw] sm768:w-[95vw] overflow-y-scroll sm768:overflow-hidden sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 pr-10 sm768:pr-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
+          <div>
+            
             <Link
               to={"/"}
               className="m-auto block text-center rounded-full cursor-pointer bg-[#f2f2f2] py-[16px] h-[64] text-[#000000] w-[180px]"
@@ -59,7 +60,7 @@ function Register() {
               Return Home
             </Link>
 
-            <h1 className="font-bold text-[32px] pb-6 pt-4">
+            <h1 className="font-bold sm768:text-[6vw] text-[3vw] pb-6 pt-4">
               Complete your profile
             </h1>
 
@@ -79,13 +80,13 @@ function Register() {
                 })}
                 className={`${
                   errors.email?.message
-                    ? "border-red-500 border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border-[#cacaca] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
                 type="email"
                 placeholder="you@example.com"
               />
-              <p className="text-red-600">{errors.email?.message}</p>
+              <p className="text-[red]">{errors.email?.message}</p>
             </div>
 
             {/* firstName field */}
@@ -112,14 +113,14 @@ function Register() {
                 })}
                 className={`${
                   errors.firstname?.message
-                    ? "border-red-500 border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
                 name="firstname"
                 type="text"
                 placeholder="First Name"
               />
-              <p className="text-red-600">{errors.firstname?.message}</p>
+              <p className="text-[red]">{errors.firstname?.message}</p>
             </div>
 
             {/* lastName field */}
@@ -142,14 +143,14 @@ function Register() {
                 })}
                 className={`${
                   errors.lastname?.message
-                    ? "border-red-500 border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
                 name="lastname"
                 type="text"
                 placeholder="Last Name"
               />
-              <p className="text-red-600">{errors.lastname?.message}</p>
+              <p className="text-[red]">{errors.lastname?.message}</p>
             </div>
 
             {/* phone number field */}
@@ -193,7 +194,7 @@ function Register() {
                   />
                 )}
               />
-              <p className="text-red-600">{errors?.phoneInput?.message}</p>
+              <p className="text-[red]">{errors?.phoneInput?.message}</p>
             </div>
 
             {/* Password field */}
@@ -213,13 +214,13 @@ function Register() {
                 })}
                 className={`${
                   errors.password?.message
-                    ? "border-red-500 border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
                 type="password"
                 placeholder="New Password"
               />
-              <p className="text-red-600">{errors.password?.message}</p>
+              <p className="text-[red]">{errors.password?.message}</p>
             </div>
 
             {/* confirm password field */}
@@ -235,34 +236,34 @@ function Register() {
                 })}
                 className={`${
                   errors.confirmpassword?.message
-                    ? "border-red-500 border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
                 type="password"
                 placeholder="Confirm Password"
               />
-              <p className="text-red-600">{errors.confirmpassword?.message}</p>
+              <p className="text-[red]">{errors.confirmpassword?.message}</p>
             </div>
 
             {/* checkbox fields */}
             <div
               className={`px-3 py-[10px] rounded border-[1px] mb-3  ${
-                errors?.checkbox ? "border-red-600" : "border-[#cacaca]"
+                errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
               }`}
             >
               <p
                 className={`${
-                  errors?.checkbox ? "border-red-600" : "border-[#cacaca]"
+                  errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
                 } mb-2 border-b-[1px] pb-2`}
               >
                 {errors?.checkbox && (
-                  <p className="text-red-600">What do you identify as?</p>
+                  <p className="text-[red]">What do you identify as?</p>
                 )}
               </p>
               <div className="flex justify-between">
                 <div
-                  className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex gap-2 ${
-                    errors?.checkbox ? "border-red-600" : "border-[#cacaca]"
+                  className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
+                    errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
                   }`}
                 >
                   <label htmlFor="Manager">Manager</label>
@@ -280,8 +281,8 @@ function Register() {
                 </div>
 
                 <div
-                  className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex gap-2 ${
-                    errors?.checkbox ? "border-red-600" : "border-[#cacaca]"
+                  className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
+                    errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
                   }`}
                 >
                   <label htmlFor="Tenant">Tenant</label>
@@ -299,11 +300,11 @@ function Register() {
                 </div>
 
                 <div
-                  className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex gap-2 ${
-                    errors?.checkbox ? "border-red-600" : "border-[#cacaca]"
+                  className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
+                    errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
                   }`}
                 >
-                  <label htmlFor="Property owner">Property owner</label>
+                  <label className="w-[max-content]" htmlFor="Property owner">Property owner</label>
                   <input
                     {...register("checkbox", {
                       validate: atLeastOneMediumChecked,

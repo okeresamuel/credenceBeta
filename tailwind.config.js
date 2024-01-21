@@ -22,6 +22,9 @@ export default {
         sm: { max: "637px" },
         // => @media (max-width: 639px) { ... }
 
+        sm768: { max: "768px" },
+         // => @media (max-width: 768px) { ... }
+        
         sm500: { max: "500px" },
         // => @media (max-width: 639px) { ... }
 
