@@ -50,9 +50,8 @@ function Register() {
           alt=""
         />
 
-        <div className="w-[50vw] sm768:w-[95vw] overflow-y-scroll sm768:overflow-hidden sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 pr-10 sm768:pr-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
+        <div className="w-[50vw] sm768:w-[95vw] overflow-y-scroll sm768:overflow-y-auto sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 pr-10 sm768:pr-5 sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
           <div>
-            
             <Link
               to={"/"}
               className="m-auto block text-center rounded-full cursor-pointer bg-[#f2f2f2] py-[16px] h-[64] text-[#000000] w-[180px]"
@@ -65,7 +64,7 @@ function Register() {
             </h1>
 
             {/* email field */}
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <input
                 {...register("email", {
                   required: {
@@ -90,7 +89,7 @@ function Register() {
             </div>
 
             {/* firstName field */}
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <input
                 {...register("firstname", {
                   required: {
@@ -124,7 +123,7 @@ function Register() {
             </div>
 
             {/* lastName field */}
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <input
                 {...register("lastname", {
                   required: {
@@ -154,7 +153,7 @@ function Register() {
             </div>
 
             {/* phone number field */}
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <Controller
                 control={control}
                 name="phoneInput"
@@ -198,7 +197,7 @@ function Register() {
             </div>
 
             {/* Password field */}
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <input
                 {...register("password", {
                   required: {
@@ -224,7 +223,7 @@ function Register() {
             </div>
 
             {/* confirm password field */}
-            <div className="pb-3">
+            <div className="pb-3 text-black">
               <input
                 {...register("confirmpassword", {
                   required: {
@@ -248,12 +247,14 @@ function Register() {
             {/* checkbox fields */}
             <div
               className={`px-3 py-[10px] rounded border-[1px] mb-3  ${
-                errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
+                errors?.checkbox ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
               }`}
             >
               <p
                 className={`${
-                  errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
+                  errors?.checkbox
+                    ? "border-[red]"
+                    : "border-[#cacaca] sm768:border-[white]"
                 } mb-2 border-b-[1px] pb-2`}
               >
                 {errors?.checkbox && (
@@ -263,7 +264,7 @@ function Register() {
               <div className="flex justify-between">
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
+                    errors?.checkbox ? "border-[red]" : "border-[#cacaca] sm768:border-[white]"
                   }`}
                 >
                   <label htmlFor="Manager">Manager</label>
@@ -282,7 +283,9 @@ function Register() {
 
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
+                    errors?.checkbox
+                      ? "border-[red]"
+                      : "border-[#cacaca] sm768:border-[white]"
                   }`}
                 >
                   <label htmlFor="Tenant">Tenant</label>
@@ -301,10 +304,14 @@ function Register() {
 
                 <div
                   className={`p-2 border border-[#cacaca] cursor-pointer rounded sm:text-[14px] sm:grid flex sm935_and_md673:flex-col gap-2 ${
-                    errors?.checkbox ? "border-[red]" : "border-[#cacaca]"
+                    errors?.checkbox
+                      ? "border-[red]"
+                      : "border-[#cacaca] sm768:border-[white]"
                   }`}
                 >
-                  <label className="w-[max-content]" htmlFor="Property owner">Property owner</label>
+                  <label className="w-[max-content]" htmlFor="Property owner">
+                    Property owner
+                  </label>
                   <input
                     {...register("checkbox", {
                       validate: atLeastOneMediumChecked,

@@ -30,7 +30,7 @@ function ForgotPassword() {
           alt="credence login image"
         />
 
-        <div className="w-[90vw] sm768m:w-[90vw] sm768:h-[550px] sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
+        <div className="w-[90vw] sm768m:w-[95vw] sm768:h-[550px] sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
           <Link
             to={"/"}
             className="m-auto block text-center rounded-full cursor-pointer bg-[#f2f2f2] py-[16px] h-[64] text-[#000000] w-[180px]"
@@ -39,7 +39,7 @@ function ForgotPassword() {
           </Link>
 
           <div className="mt-[40px] p-5 pr-10 absolute top-[50%] w-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <h1 className="font-bold text-[5vw] pb-6 w-[max-content]">
+            <h1 className="font-bold text-[5vw] sm768:text-[8vw] pb-6 w-[max-content]">
               Forgot Password
             </h1>
             <div className="mb-10">

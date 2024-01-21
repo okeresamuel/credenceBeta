@@ -80,7 +80,7 @@ const LandingPage = () => {
 
       {/* first section */}
       <section className="text-black flex justify-evenly flex-col items-start m-auto w-[80vw] sm:w-[100%] sm:items-center sm:flex-col sm:text-center h-[calc(100vh-71px)]">
-        <div className="space-y-5 sm:w-[100%]">
+        <div className="space-y-6 sm:w-[100%]">
           <Reveal>
             <p className="font-bold font-Abyssinica text-[48px] sm:w-[350] sm:m-auto sm:text-[9vw]">
               Ease of Payment for Residents
@@ -113,7 +113,7 @@ const LandingPage = () => {
       <main className="space-y-20 w-[80vw] mb-20 m-auto">
         {/* second section */}
         <section className="sm:text-center mt-10 sm:block space-y-7 flex justify-around items-center m-auto">
-          <div className="w-[50vw] space-y-1 sm:w-[100%]">
+          <div className="w-[50vw] space-y-2 sm:w-[100%]">
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
@@ -154,7 +154,7 @@ const LandingPage = () => {
 
         {/* third section */}
         <section className="sm935_and_md673:gap-7 sm:text-center sm:block space-y-7 flex flex-row-reverse justify-around items-center sm935_and_md673:items-end m-auto">
-          <div className="w-[50vw] space-y-1 sm:w-[100%]">
+          <div className="w-[50vw] space-y-2 sm:w-[100%]">
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
@@ -195,7 +195,7 @@ const LandingPage = () => {
 
         {/* Fourth section */}
         <section className="flex flex-col space-y-7 items-center justify-center m-auto ">
-          <div className="text-center space-y-1">
+          <div className="text-center space-y-2">
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
