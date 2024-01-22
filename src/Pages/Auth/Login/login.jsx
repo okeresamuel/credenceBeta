@@ -3,6 +3,8 @@ import Checkbox from "../../../Components/Checkbox/checkBox";
 import { Link } from "react-router-dom";
 import Button from "../../../Components/Button/button";
 import { useForm } from "react-hook-form";
+import { useLoginMutation } from "../../../Features/AuthSlice/authApi";
+import { useEffect } from "react";
 
 function Login() {
   const {
@@ -13,9 +15,19 @@ function Login() {
     reset,
   } = useForm();
 
+  const [
+    login,
+    { isLoading, isSuccess, isError, isUninitialized, error, data },
+  ] = useLoginMutation();
+
   function loginUser(data) {
-    console.log(data);
+    login(data);
+ 
   }
+
+  useEffect(() => {
+    console.log(error, data);
+  }, [error]);
 
   return (
     <div className="h-[100vh] flex flex-col relative text-[#20272c] justify-evenly items-center">
@@ -58,10 +70,12 @@ function Login() {
                 type="email"
                 placeholder="Email"
               />
-              <p className="text-red-600 sm768:text-[red]">{errors.email?.message}</p>
+              <p className="text-red-600 sm768:text-[red]">
+                {errors.email?.message}
+              </p>
             </div>
 
-            <div>
+            <div className="text-black">
               <input
                 {...register("password", {
                   required: {
@@ -77,12 +91,14 @@ function Login() {
                 type="password"
                 placeholder="Password"
               />
-              <p className="text-red-600 sm768:text-[red]">{errors.password?.message}</p>
+              <p className="text-red-600 sm768:text-[red]">
+                {errors.password?.message}
+              </p>
             </div>
 
             <div className="flex pt-5 pb-10 justify-between">
               <div>
-                <Checkbox id={'checkbox'} className={"pr-2"} />
+                <Checkbox id={"checkbox"} className={"pr-2"} />
                 <label htmlFor="checkbox">Remember Me</label>
               </div>
 

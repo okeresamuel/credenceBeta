@@ -14,7 +14,7 @@ const extendedApi = BaseApi.injectEndpoints({
     //LOGIN
     login: builder.mutation({
       query: (userLoginInfo) => ({
-        url: "",
+        url: "/api/login",
         method: "POST",
         body: userLoginInfo,
       }),
