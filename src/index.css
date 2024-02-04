@@ -27,4 +27,18 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #555;
   }
+
+  .loading_Animation_signUp_page {
+    font-family: monospace;
+    display: inline-block;
+    clip-path: inset(0 3ch 0 0);
+    animation: l 1s steps(4) infinite;
+  }
+
+  /* clip path animation */
+  @keyframes l {
+    to {
+      clip-path: inset(0 -1ch 0 0);
+    }
+  }
 }

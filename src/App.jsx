@@ -6,7 +6,10 @@ import Loader from "./Components/Loader/AppLoader";
 
 const LandingPage = lazy(() => import("./Pages/Landingpage/landingPage"));
 const Login = lazy(() => import("./Pages/Auth/Login/login"));
-const Register = lazy(() => import("./Pages/Auth/Register/register"));
+const SignUp = lazy(() => import("./Pages/Auth/Registration/SignUP/signUp"));
+const CompleteYourProfile = lazy(() =>
+  import("./Pages/Auth/Registration/CompleteYourProfile/completeProfile")
+);
 const OtpConfirmation = lazy(() =>
   import("./Pages/Auth/OtpConfirmation/otpConfirmation")
 );
@@ -30,7 +33,12 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/waitlist" element={<WaitList />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route
+            path="/signup/completeprofile/:email/:propertyType/:role"
+            element={<CompleteYourProfile />}
+          />
+
           <Route path="/otpconfirmation" element={<OtpConfirmation />} />
           <Route path="/forgotpassword" element={<ForgotPassword />} />
           <Route

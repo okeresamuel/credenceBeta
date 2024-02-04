@@ -11,6 +11,15 @@ const extendedApi = BaseApi.injectEndpoints({
       }),
     }),
 
+    //COMPLETE YOUR PROFILE
+    completeProfile: builder.mutation({
+      query: (userCompleteInfo) => ({
+        url: "",
+        method: "POST",
+        body: userCompleteInfo,
+      }),
+    }),
+
     //LOGIN
     login: builder.mutation({
       query: (userLoginInfo) => ({
@@ -22,4 +31,8 @@ const extendedApi = BaseApi.injectEndpoints({
   }),
 });
 
-export const { useRegisterUserMutation, useLoginMutation } = extendedApi;
+export const {
+  useRegisterUserMutation,
+  useCompleteProfileMutation,
+  useLoginMutation,
+} = extendedApi;

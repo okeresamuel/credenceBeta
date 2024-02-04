@@ -8,6 +8,7 @@ const store = configureStore({
     [BaseApi.reducerPath]: BaseApi.reducer,
     AuthSlie: AuthSlice,
   },
+
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(BaseApi.middleware),
 });

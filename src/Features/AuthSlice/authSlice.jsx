@@ -7,9 +7,12 @@ export const authSlice = createSlice({
   },
   reducers: {
     setCredentials: (state, action) => {},
-    setLogOutState: (state, action) => {},
+    setLogOutState: (state) => {
+      state.userDetails = null;
+    },
   },
 });
 
 export default authSlice.reducer;
-export const { setCredentials, setLogOutState } = authSlice.actions;
+export const { setCredentials, setLogOutState, setPropertyType, setRole } =
+  authSlice.actions;

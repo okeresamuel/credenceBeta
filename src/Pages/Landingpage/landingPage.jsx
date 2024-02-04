@@ -59,7 +59,7 @@ const LandingPage = () => {
           <Link to={"/login"}>
             <Button text={"Login"} />
           </Link>
-          <Link to={"/register"}>
+          <Link to={"/signup"}>
             <Button text={"Create Account"} />
           </Link>
         </div>
