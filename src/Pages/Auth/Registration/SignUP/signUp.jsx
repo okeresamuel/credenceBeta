@@ -43,11 +43,9 @@ function SignUp() {
     sendInfo(userDetails);
     setUserEmail(userEmail);
     setUserRole(role);
-    console.log(userDetails);
   }
 
   useEffect(() => {
-    console.log(data);
     //  check if an error exist
     if (
       isError &&
@@ -68,6 +66,15 @@ function SignUp() {
       toast.success(data.message);
       return;
     }
+
+    //check if Fetching is successfull
+    if (
+      isError &&
+      error.status === "FETCH_ERROR" &&
+      error.error === "TypeError: Failed to fetch"
+    ) {
+      toast.error(error.error);
+    }
   }, [data, error]);
 
   return (
@@ -79,13 +86,13 @@ function SignUp() {
         onSubmit={handleSubmit(registerUser)}
       >
         <img
-          className="w-[50vw] sm768:fixed h-[inherit] sm768:w-[100vw] object-cover"
+          className="w-[50vw] fixed sm768:fixed h-[inherit] sm768:w-[100vw] object-cover"
           src={credenceSignupImage}
           alt=""
         />
 
-        <div className="w-[40vw] sm768:w-[95vw] sm768:h-[550px] sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
-          <div>
+        <div className="w-[40vw] pt-[40px] sm768:w-[95vw] sm768:rounded sm768:bg-[#000000a1] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
+          <div className="ml-[52vw] sm768:ml-[0vw] pb-4 w-[100%]">
             <Link
               to={"/"}
               className="m-auto block text-center rounded-full cursor-pointer bg-[#f2f2f2] py-[16px] h-[64] text-[#000000] w-[180px]"
@@ -93,9 +100,13 @@ function SignUp() {
               Return Home
             </Link>
 
-            <h1 className="font-bold sm768:text-[6vw] text-[3vw] pb-6 pt-4">
-              Sign Up
-            </h1>
+            <div className="pb-6 pt-12 space-y-5">
+              <h1 className="font-bold text-[52px]">Sign Up</h1>
+              <div>
+                <span className="mr-7">Already have an account?</span>
+                <Link to={"/login"}>Login</Link>
+              </div>
+            </div>
 
             {/* email field */}
             <div className="pb-3 text-black">
@@ -106,8 +117,7 @@ function SignUp() {
                     message: "Email is missing",
                   },
                   pattern: {
-                    value:
-                      /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
+                    value: /^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/,
                     message: "Invalid email format",
                   },
                 })}
@@ -132,9 +142,9 @@ function SignUp() {
                   },
                   pattern: {
                     value:
-                      /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+                      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?;.^&#])[A-Za-z\d@$!%.*?;^&#]{8,30}$/,
                     message:
-                      "Password should not be less than 8 characters, should contain at least 1 uppercase letter, 1 lowercase letter, digits [0-9] special characters [@&$%]",
+                      "Password should not be less than 8 characters, should contain at least 1 uppercase letter, 1 lowercase letter, digits [0-9] special characters (@$.!%*?;^&#)",
                   },
                 })}
                 className={`${
@@ -192,11 +202,11 @@ function SignUp() {
               >
                 <option value={""}>Property Type</option>
                 <option value="Estate">Estate</option>
-                <option value="Gated communities">Gated communities</option>
-                <option value="serviced apartments">serviced apartments</option>
-                <option value="offices">offices</option>
+                <option value="Gated Community">Gated Community</option>
+                <option value="Serviced Apartment">Serviced Apartment</option>
+                <option value="Offices">Offices</option>
                 <option value="Plaza">Plaza</option>
-                <option value="Malls">Malls</option>
+                <option value="Mall">Mall</option>
                 <option value="Hostels">Hostels</option>
                 <br />
               </select>
@@ -222,10 +232,10 @@ function SignUp() {
               >
                 <option value={""}>Role</option>
                 {propertyType === "Estate" ||
-                propertyType === "Gated communities" ? (
+                propertyType === "Gated Community" ? (
                   <>
                     <option value="Resident">Resident</option>
-                    <option value="Estate Exco">Exco</option>
+                    <option value="Exco">Exco</option>
                   </>
                 ) : (
                   <>

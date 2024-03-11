@@ -5,7 +5,10 @@ export default {
     extend: {
       backgroundImage: {
         "waitlist-bg": "url('/src/assets/Images/waitListBgImg2.jpg')",
+        dashboardBlackBgImage:
+          "url('/src/assets/svgs/credenceWalletBackgroundImage.svg')",
       },
+
       screens: {
         "2xl": { max: "1535px" },
         // => @media (max-width: 1535px) { ... }
@@ -19,12 +22,12 @@ export default {
         md: { min: "768px" },
         // => @media (min-width: 768px) { ... }
 
-        sm: { max: "637px" },
+        sm: { max: "991px" },
         // => @media (max-width: 639px) { ... }
 
         sm768: { max: "768px" },
-         // => @media (max-width: 768px) { ... }
-        
+        // => @media (max-width: 768px) { ... }
+
         sm500: { max: "500px" },
         // => @media (max-width: 639px) { ... }
 

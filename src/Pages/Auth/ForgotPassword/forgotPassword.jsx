@@ -1,20 +1,68 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import Button from "../../../Components/Button/button";
 import credenceForgetPasswordImage from "../../../assets/svgs/credenceForgetPasswordImage.svg";
+import { useForgotPasswordMutation } from "../../../Features/AuthSlice/authApi";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
 
 function ForgotPassword() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-    setFocus,
     reset,
   } = useForm();
 
+  const [getPassword, { isLoading, isError, isSuccess, data, error }] =
+    useForgotPasswordMutation();
+  const navigate = useNavigate();
+
   function sendEmail(data) {
-    console.log(data);
+    let email = data.email.trim().toLowerCase();
+    getPassword({ email: email });
   }
+
+  useEffect(() => {
+    //check if user exist
+    console.log(data,error)
+    if (
+      isError &&
+      error.status === 404 &&
+      error.data.message === "user not found"
+    ) {
+      toast.error(error.data.message);
+    }
+
+    //check if Fetching is successfull
+    if (
+      isError &&
+      error.status === 'FETCH_ERROR' &&
+      error.error === "TypeError: Failed to fetch"
+    ) {
+      toast.error(error.error);
+    }
+
+     //check if Email is valid
+     if (
+      isError &&
+      error.status === 400 &&
+      error.data.message === "email must be a valid email"
+    ) {
+      toast.error(error.data.message);
+    }
+
+
+    //check if Email was sent
+    if (
+      isSuccess &&
+      data.status === "success" &&
+      data.message === "Token sent to email!"
+    ) {
+      reset();
+      navigate(`/forgotpassword/notification`);
+    }
+  }, [data, error]);
 
   return (
     <div className="h-[100vh] flex flex-col relative text-[#20272c] justify-evenly items-center">
@@ -30,7 +78,7 @@ function ForgotPassword() {
           alt="credence login image"
         />
 
-        <div className="w-[90vw] sm768m:w-[95vw] sm768:h-[550px] sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
+        <div className="w-[90vw] sm768m:w-[95vw] sm768:h-[550px] sm768:rounded sm768:bg-[#000000a1] sm768:text-[white] p-5 sm768:absolute sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
           <Link
             to={"/"}
             className="m-auto block text-center rounded-full cursor-pointer bg-[#f2f2f2] py-[16px] h-[64] text-[#000000] w-[180px]"
@@ -39,9 +87,16 @@ function ForgotPassword() {
           </Link>
 
           <div className="mt-[40px] p-5 pr-10 absolute top-[50%] w-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <h1 className="font-bold text-[5vw] sm768:text-[8vw] pb-6 w-[max-content]">
-              Forgot Password
-            </h1>
+            <div className="pb-6 space-y-3">
+              <p className="font-bold text-[5vw] sm768:text-[8vw]">
+                Forgot Password
+              </p>
+              <p className="break-words leading-6">
+                {`Forgotten your password? Enter your email address below, and
+                we'll email instructions for setting a new one.`}
+              </p>
+            </div>
+
             <div className="mb-10">
               <input
                 {...register("email", {
@@ -49,11 +104,15 @@ function ForgotPassword() {
                     value: true,
                     message: "Email is missing.",
                   },
+                  pattern: {
+                    value: /^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/,
+                    message: "Invalid email format",
+                  },
                 })}
                 className={`${
                   errors.email?.message
-                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                    : "focus:border-blue-500 border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                    ? "border-[red] border block w-full rounded-md text-[#000000] px-3 py-2 focus:outline-none appearance-none"
+                    : "focus:border-blue-500 border block w-full rounded-md px-3 text-[#000000] py-2 focus:outline-none appearance-none"
                 }`}
                 name="email"
                 type="email"
@@ -63,7 +122,15 @@ function ForgotPassword() {
             </div>
 
             <Button
-              text={"Reset"}
+              text={
+                isLoading ? (
+                  <p className="loading_Animation_signUp_page">
+                    Authenticating...
+                  </p>
+                ) : (
+                  "Reset"
+                )
+              }
               className="m-auto block bg-[#000000] py-[16px] h-[64] text-[#fff] w-[208px]"
             />
           </div>

@@ -10,8 +10,8 @@ const Button = ({ text, is_ButtonDisabled, icon, className, onClick }) => {
       whileTap={{ scale: 0.99 }}
       onClick={onClick}
     >
-      {text}
       {icon}
+      {text}
     </motion.button>
   );
 };

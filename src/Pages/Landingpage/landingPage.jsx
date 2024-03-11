@@ -82,19 +82,19 @@ const LandingPage = () => {
       <section className="text-black flex justify-evenly flex-col items-start m-auto w-[80vw] sm:w-[100%] sm:items-center sm:flex-col sm:text-center h-[calc(100vh-71px)]">
         <div className="space-y-6 sm:w-[100%]">
           <Reveal>
-            <p className="font-bold font-Abyssinica text-[48px] sm:w-[350] sm:m-auto sm:text-[9vw]">
+            <p className="font-bold font-Abyssinica text-[48px] sm:w-[350] sm:m-auto sm:text-[6vw]">
               Ease of Payment for Residents
             </p>
           </Reveal>
           <Reveal>
             <h1
-              className={`text-[#DB004F] md:w-max break-words transition-opacity duration-1000 ease-in-out uppercase font-Abyssinica text-[8vw] sm:text-[14vw] sm320:text-[45px] font-bold`}
+              className={`text-[#DB004F] w-max sm:m-auto sm:w-full sm:break-words transition-opacity duration-1000 ease-in-out uppercase font-Abyssinica text-[8vw] sm:text-[10vw] sm320:text-[45px] font-bold`}
             >
               {text}
             </h1>
           </Reveal>
           <Reveal>
-            <p className="text-[25px] sm:px-4 sm:text-[20px] tracking-tight  m-auto font-medium">
+            <p className="text-[25px] sm:px-4 sm:text-[19px] tracking-tight  m-auto font-medium">
               Unlocking a world of stress-free payments of property bills
             </p>
           </Reveal>
@@ -117,7 +117,7 @@ const LandingPage = () => {
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
-                <p className="sm:text-[9vw] sm935_and_md673:text-[6vw] sm935_and_md673:w-[max-content] font-bold text-[54px]">
+                <p className="sm:text-[9vw] w-auto sm935_and_md673:text-[6vw] font-bold text-[54px]">
                   Estate Manager
                 </p>
               </div>
@@ -154,11 +154,11 @@ const LandingPage = () => {
 
         {/* third section */}
         <section className="sm935_and_md673:gap-7 sm:text-center sm:block space-y-7 flex flex-row-reverse justify-around items-center sm935_and_md673:items-end m-auto">
-          <div className="w-[50vw] space-y-2 sm:w-[100%]">
+          <div className="w-[50vw] space-y-2 pl-8 sm:pl-0 sm:w-[100%]">
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
-                <p className="sm:text-[9vw] sm935_and_md673:text-[6vw] sm935_and_md673:w-[max-content] w-max font-bold text-[54px]">
+                <p className="sm:text-[9vw] sm935_and_md673:text-[6vw] w-auto font-bold text-[54px]">
                   Property Manager
                 </p>
               </div>
@@ -188,7 +188,7 @@ const LandingPage = () => {
             <img
               src={credencePropertyOwnerSvgImage}
               className="h-[40vw] sm:m-auto sm:h-[100vw]"
-              alt="Estate Manager Image"
+              alt="Property manager Image"
             />
           </Reveal>
         </section>
@@ -199,7 +199,7 @@ const LandingPage = () => {
             <Reveal>
               <div className="font-Jakarta">
                 <p className="text-[32px]">Dear</p>
-                <p className="sm:text-[9vw] sm935_and_md673:text-[6vw] sm:w-[max-content] font-bold text-[54px]">
+                <p className="sm:text-[9vw] w-max m-auto sm935_and_md673:text-[6vw] font-bold text-[54px]">
                   Tenants & Residents
                 </p>
               </div>

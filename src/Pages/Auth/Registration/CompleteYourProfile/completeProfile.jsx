@@ -7,9 +7,14 @@ import "./completeProfile.css";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import usegoogleLoader from "../../../../Hooks/useGoogleApi/googleApi";
+import { useCompleteProfileMutation } from "../../../../Features/AuthSlice/authApi";
+import Modal from "../../../../Components/Modal/modal";
+import Button from "../../../../Components/Button/button";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
-  const estateNameRef = useRef();
+  const propertyNameRef = useRef();
   const addressRef = useRef();
   const scrollToButtomRef = useRef();
 
@@ -21,8 +26,13 @@ function Register() {
   const [openSuggestionsLga, setOpenSuggestionsLga] = useState(false);
 
   const loader = usegoogleLoader();
-  const { email, propertyType } = useParams();
+  const { email, propertyType, role } = useParams();
+  const navigate = useNavigate();
   const controller = new AbortController();
+  const [completeUserData, setCompleteUserData] = useState();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [completeProfile, { isLoading, isError, data, error, isSuccess }] =
+    useCompleteProfileMutation();
 
   const {
     register,
@@ -35,14 +45,46 @@ function Register() {
   } = useForm();
 
   function registerUser(userInfo) {
-    console.log(userInfo);
+    let completeUserInfo = {
+      ...userInfo,
+      phoneNumber: `+${userInfo.phoneNumber}`,
+    };
+    setCompleteUserData(completeUserInfo);
+    setIsModalOpen(!isModalOpen);
   }
+
+  function proceedRegistration() {
+    setIsModalOpen(!isModalOpen);
+    let userRole = role.replace(" ", "");
+    completeProfile({ completeUserData, userRole });
+  }
+
+  useEffect(() => {
+    // check if profile Creation was successfull
+    if (
+      isSuccess &&
+      data.status === "success" &&
+      data.message === "OTP sent successfully"
+    ) {
+      navigate(`/otpconfirmation/${email}`);
+      reset();
+    }
+
+    //check if Fetching is successfull
+    if (
+      isError &&
+      error.status === "FETCH_ERROR" &&
+      error.error === "TypeError: Failed to fetch"
+    ) {
+      toast.error(error.error);
+    }
+  }, [error, data]);
 
   //AUTO SEARCH Fields
   useEffect(() => {
     (async () => {
       const { Autocomplete } = await loader.importLibrary("places");
-      let autocomplete1 = new Autocomplete(estateNameRef?.current);
+      let autocomplete1 = new Autocomplete(propertyNameRef?.current);
       let autocomplete2 = new Autocomplete(addressRef?.current);
 
       autocomplete1.addListener("place_changed", () => {
@@ -50,7 +92,7 @@ function Register() {
         if (place.geometry === undefined) {
           return;
         }
-        setValue("estateName", `${place.formatted_address}`);
+        setValue("propertyName", `${place.formatted_address}`);
       });
 
       autocomplete2.addListener("place_changed", () => {
@@ -109,7 +151,7 @@ function Register() {
           alt=""
         />
 
-        <div className="w-[50vw] sm768:w-[95vw] overflow-x-hidden overflow-y-scroll sm768:overflow-y-auto sm768:rounded sm768:bg-[#0000003b] sm768:text-[white] p-5 pr-10 sm768:pr-5 sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
+        <div className="w-[50vw] sm768:w-[95vw] overflow-x-hidden overflow-y-scroll sm768:overflow-y-auto sm768:rounded sm768:bg-[#000000a1] sm768:text-[white] p-5 pr-10 sm768:pr-5 sm768:top-1/2 sm768:left-1/2 sm768:transform sm768:-translate-x-1/2 sm768:-translate-y-1/2 relative">
           <div>
             <Link
               to={"/"}
@@ -132,8 +174,7 @@ function Register() {
                     message: "Email is missing",
                   },
                   pattern: {
-                    value:
-                      /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
+                    value: /^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/,
                     message: "Invalid email format",
                   },
                 })}
@@ -222,10 +263,6 @@ function Register() {
                     value: true,
                     message: "Phone number is missing",
                   },
-                  minLength: {
-                    value: 13,
-                    message: "Phone number should not be less than 10",
-                  },
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
                   <PhoneInput
@@ -256,37 +293,10 @@ function Register() {
               <p className="text-[red]">{errors?.phoneNumber?.message}</p>
             </div>
 
-            {/* EstateName field */}
-            <div className="pb-3 text-black">
-              <Controller
-                control={control}
-                name="estateName"
-                rules={{
-                  required: {
-                    value: true,
-                    message: "Estate name is missing",
-                  },
-                }}
-                render={({ field: { onChange, onBlur, ref } }) => (
-                  <input
-                    ref={estateNameRef}
-                    onChange={onChange}
-                    onBlur={onBlur}
-                    className={`${
-                      errors.estateName?.message
-                        ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                        : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                    }`}
-                    placeholder={`Type your ${propertyType} name`}
-                  />
-                )}
-              />
-              <p className="text-[red]">{errors?.estateName?.message}</p>
-            </div>
-
             {/*Conditional fields*/}
             <>
               {/* Address field */}
+
               {propertyType !== "Estate" && (
                 <div className="pb-3 text-black">
                   <Controller
@@ -316,24 +326,53 @@ function Register() {
                 </div>
               )}
 
+              {/* EstateName field */}
+              <div className="pb-3 text-black">
+                <Controller
+                  control={control}
+                  name="propertyName"
+                  rules={{
+                    required: {
+                      value: true,
+                      message: "Property name is missing",
+                    },
+                  }}
+                  defaultValue=""
+                  render={({ field: { onChange, onBlur, ref } }) => (
+                    <input
+                      ref={propertyNameRef}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      className={`${
+                        errors.propertyName?.message
+                          ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                          : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
+                      }`}
+                      placeholder={`Type your ${propertyType} name`}
+                    />
+                  )}
+                />
+                <p className="text-[red]">{errors?.propertyName?.message}</p>
+              </div>
+
               {/* Nearest BusStop field */}
               <div className="pb-3 text-black">
                 <input
-                  {...register("nearestBusStop", {
+                  {...register("nearestLandmark", {
                     required: {
                       value: true,
                       message: "Nearest bus stop is missing",
                     },
                   })}
                   className={`${
-                    errors.nearestBusStop?.message
+                    errors.nearestLandmark?.message
                       ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                       : "focus:border-blue-500 border-[#cacaca] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                   }`}
                   type="text"
                   placeholder="Nearest Bus stop/Landmark"
                 />
-                <p className="text-[red]">{errors.nearestBusStop?.message}</p>
+                <p className="text-[red]">{errors.nearestLandmark?.message}</p>
               </div>
             </>
 
@@ -406,7 +445,7 @@ function Register() {
             {/* LGA field */}
             <div className="pb-3 text-black">
               <input
-                {...register("lga", {
+                {...register("LGA", {
                   required: {
                     value: true,
                     message: "LGA is missing",
@@ -425,14 +464,14 @@ function Register() {
                   setOpenSuggestionsLga(true);
                 }}
                 className={`${
-                  errors.lga?.message
+                  errors.LGA?.message
                     ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                     : "focus:border-blue-500 border-[#cacaca] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
                 }`}
                 type="search"
                 placeholder="LGA"
               />
-              <p className="text-[red]">{errors.lga?.message}</p>
+              <p className="text-[red]">{errors.LGA?.message}</p>
 
               {/* displays all localGovarea for a particular state */}
               {openSuggestionsLga && (
@@ -469,15 +508,52 @@ function Register() {
             </div>
             <p
               onClick={handleSubmit(registerUser)}
-              className="m-auto block rounded-full text-center bg-[#000000] py-[16px] h-[64] text-[#fff] w-[208px]"
+              className="m-auto block rounded-full text-center cursor-pointer bg-[#000000] py-[16px] h-[64] text-[#fff] w-[208px]"
             >
-              Proceed
+              {isLoading ? (
+                <span className="loading_Animation_signUp_page">
+                  Authenticating...
+                </span>
+              ) : (
+                "Proceed"
+              )}
             </p>
             <span ref={scrollToButtomRef}></span>
           </div>
         </div>
       </form>
+
+      {!isLoading && (
+        <Modal isOpened={isModalOpen} toggleModel={setIsModalOpen}>
+          <h1>Is this information correct?</h1>
+          <div className="text-left space-y-3 pt-4">
+            <p className="">{completeUserData?.email}</p>
+            <p>{`${completeUserData?.firstName} ${completeUserData?.lastName}`}</p>
+            <p>{completeUserData?.phoneNumber}</p>
+            <p>{completeUserData?.address}</p>
+            <p className="">{completeUserData?.propertyName}</p>
+            <p className="">{completeUserData?.nearestLandmark}</p>
+            <p>{completeUserData?.state}</p>
+            <p className="">{completeUserData?.LGA}</p>
+
+            <div className="flex justify-between pt-4">
+              <Button
+                text={"Edit"}
+                className="bg-[#DE3730] rounded-md w-[30%] p-2 text-[#fff]"
+                onClick={() => setIsModalOpen(!isModalOpen)}
+              />
+
+              <Button
+                text={"Proceed"}
+                className="bg-[#000000] w-[30%] rounded-md p-2 text-[#fff]"
+                onClick={() => proceedRegistration()}
+              />
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }
+
 export default Register;
