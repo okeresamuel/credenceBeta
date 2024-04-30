@@ -87,7 +87,7 @@ function ForgotPassword() {
           </Link>
 
           <div className="mt-[40px] p-5 pr-10 absolute top-[50%] w-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <div className="pb-6 space-y-3">
+            <div className="pb-5 space-y-3">
               <p className="font-bold text-[5vw] sm768:text-[8vw]">
                 Forgot Password
               </p>

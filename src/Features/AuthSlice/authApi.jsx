@@ -1,11 +1,12 @@
 import { BaseApi } from "../../App/Api/api";
+import { setLogOutState, setCredentials } from "./authSlice";
 
 const extendedApi = BaseApi.injectEndpoints({
   endpoints: (builder) => ({
     //REGISTERATION API
     registerUser: builder.mutation({
       query: (userRegistrationInfo) => ({
-        url: "/api/signup",
+        url: "/signup",
         method: "POST",
         body: userRegistrationInfo,
       }),
@@ -14,7 +15,7 @@ const extendedApi = BaseApi.injectEndpoints({
     //COMPLETE YOUR PROFILE API
     completeProfile: builder.mutation({
       query: ({ completeUserData, userRole }) => ({
-        url: `/api/completeProfile/${userRole}`,
+        url: `/completeProfile/${userRole}`,
         method: "POST",
         body: completeUserData,
       }),
@@ -23,25 +24,68 @@ const extendedApi = BaseApi.injectEndpoints({
     //LOGIN API
     login: builder.mutation({
       query: (userLoginInfo) => ({
-        url: "/api/login",
+        url: "/login",
         method: "POST",
         body: userLoginInfo,
       }),
     }),
 
+    //REFRESH API
+    refresh: builder.mutation({
+      query: () => ({
+        url: "/refresh",
+        method: "GET",
+      }),
+      async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+        try {
+          let data = await queryFulfilled;
+          dispatch(setCredentials({ ...data.data, token: data.data.token }));
+          console.log(data.data);
+        } catch (error) {
+          console.warn(error?.error?.data.message);
+        }
+      },
+    }),
+
+    //LOGIN API
+    logout: builder.mutation({
+      query: () => ({
+        url: "/logout",
+        method: "POST",
+      }),
+      async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(setLogOutState());
+          dispatch(BaseApi.util.resetApiState());
+        } catch (error) {
+          console.log(error);
+        }
+      },
+    }),
+
     //FORGOT PASSWORD API
     forgotPassword: builder.mutation({
       query: (email) => ({
-        url: "/api/forgotPassword",
+        url: "/forgotPassword",
         method: "POST",
         body: email,
       }),
     }),
 
-    //RESEND OTP API
+    //RESET PASSWORD
+    resetPassword: builder.mutation({
+      query: ({ newPassword, token, id }) => ({
+        url: `/resetPassword?token=${token}&id=${id}`,
+        method: "POST",
+        body: newPassword,
+      }),
+    }),
+
+    //SEND OTP API
     sendOTP: builder.mutation({
       query: (data) => ({
-        url: "/api/confirmOTP?signup=signup",
+        url: "/confirmOTP?signup=signup",
         method: "POST",
         body: data,
       }),
@@ -50,7 +94,7 @@ const extendedApi = BaseApi.injectEndpoints({
     //RESEND OTP API
     resendOTP: builder.mutation({
       query: (email) => ({
-        url: "/api/resendOTP",
+        url: "/resendOTP",
         method: "POST",
         body: email,
       }),
@@ -62,7 +106,11 @@ export const {
   useRegisterUserMutation,
   useCompleteProfileMutation,
   useLoginMutation,
+  useLogoutMutation,
   useForgotPasswordMutation,
+  useResetPasswordMutation,
   useResendOTPMutation,
   useSendOTPMutation,
+  useUploadDocumentMutation,
+  useRefreshMutation,
 } = extendedApi;

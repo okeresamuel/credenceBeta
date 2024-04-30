@@ -7,6 +7,8 @@ import { useLoginMutation } from "../../../Features/AuthSlice/authApi";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import usePersist from "../../../Hooks/usePersist/persist";
+import { setCredentials } from "../../../Features/AuthSlice/authSlice";
+import { useDispatch } from "react-redux";
 
 function Login() {
   const {
@@ -20,6 +22,7 @@ function Login() {
     useLoginMutation();
   const [persist, setPersist] = usePersist();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [Email, setUserEmail] = useState();
 
   function loginUser(data) {
@@ -78,9 +81,9 @@ function Login() {
     if (
       isError &&
       error &&
-      error.status === 401 &&
+      error.status === 404 &&
       error.data.status === "fail" &&
-      error.data.message === "You are not a registered user"
+      error.data.message === "user not found"
     ) {
       toast.error(`${error?.data?.message}.`);
     }
@@ -105,8 +108,13 @@ function Login() {
       toast.error(error.data.message);
     }
 
+    //check if login was successfull.
+    if (isSuccess && data && data.status === "success") {
+      dispatch(setCredentials({ ...data?.data, token: data?.token }));
+      navigate("/dashboard/overview");
+    }
     console.log(error, data);
-  }, [error, data]);
+  }, [error, data, dispatch, navigate, reset, isSuccess, isError, Email]);
 
   return (
     <div className="h-[100vh] flex flex-col relative text-[#20272c] justify-evenly items-center">
@@ -207,10 +215,6 @@ function Login() {
                 isLoading ? (
                   <p className="loading_Animation_signUp_page">
                     Authenticating...
-                    <svg
-                      className="animate-spin h-5 w-5 mr-3 ..."
-                      viewBox="0 0 24 24"
-                    ></svg>
                   </p>
                 ) : (
                   "Login to Dashboard"

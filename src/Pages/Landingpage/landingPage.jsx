@@ -88,7 +88,7 @@ const LandingPage = () => {
           </Reveal>
           <Reveal>
             <h1
-              className={`text-[#DB004F] w-max sm:m-auto sm:w-full sm:break-words transition-opacity duration-1000 ease-in-out uppercase font-Abyssinica text-[8vw] sm:text-[10vw] sm320:text-[45px] font-bold`}
+              className={`text-[#DB004F] w-max sm500:text-[14vw] sm:m-auto sm:w-full sm:break-words uppercase font-Abyssinica text-[8vw] sm:text-[10vw] sm320:text-[45px] font-bold transition ease-in duration-300`}
             >
               {text}
             </h1>
@@ -332,7 +332,7 @@ const LandingPage = () => {
       <footer className="flex justify-between bg-black text-white mt-10 items-center sm:px-5  py-[20px]">
         <div className="w-[85%] m-auto flex gap-4 sm:flex-col-reverse sm:text-center justify-between">
           <p className="text-[15px]">
-            © 2023 Credence Pay. All rights reserved
+            © 2024 Credence Pay. All rights reserved
           </p>
 
           <div className="flex w-[200px] justify-between sm:m-auto items-center">

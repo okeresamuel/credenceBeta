@@ -1,3 +1,4 @@
+
 import { createPortal } from "react-dom";
 import PropTypes from "prop-types";
 import { motion } from "framer-motion";
@@ -26,7 +27,7 @@ function Model({
 
       {/* if the modal type is a static one don`t show the exit btn*/}
       <motion.div>
-        <div className="absolute shadow-2xl top-[50%] md:px-4 w-[400px] sm500:w-[90%] text-center z-20  bg-[white] p-5 pb-3 left-[50%] transform -translate-x-1/2 rounded-lg -translate-y-1/2">
+        <div className="absolute shadow-2xl top-[50%] md:px-4 w-[400px] overflow-auto sm500:w-[90%] pb-9 h-max text-center z-20  bg-[white] p-5 left-[50%] transform -translate-x-1/2 rounded-lg -translate-y-1/2">
           <div className="text-black pt-3 space-y-6">
             <span className="leading-6">{children}</span>
           </div>

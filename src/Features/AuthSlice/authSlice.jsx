@@ -4,15 +4,29 @@ export const authSlice = createSlice({
   name: "Auth",
   initialState: {
     userDetails: {},
+    propertyOwner: {},
+    propertyManager: {},
+    propertyEsco: {},
+    resident: {},
   },
   reducers: {
-    setCredentials: (state, action) => {},
+    setCredentials: (state, action) => {
+      state.userDetails = action.payload;
+    },
+    setPropertyOwner: (state, action) => {
+      state.propertyOwner = action.payload;
+    },
     setLogOutState: (state) => {
-      state.userDetails = null;
+      state.userDetails = {};
     },
   },
 });
 
 export default authSlice.reducer;
-export const { setCredentials, setLogOutState, setPropertyType, setRole } =
-  authSlice.actions;
+export const {
+  setCredentials,
+  setPropertyOwner,
+  setLogOutState,
+  setPropertyType,
+  setRole,
+} = authSlice.actions;

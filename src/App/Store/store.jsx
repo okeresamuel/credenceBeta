@@ -6,7 +6,7 @@ import { setupListeners } from "@reduxjs/toolkit/query";
 const store = configureStore({
   reducer: {
     [BaseApi.reducerPath]: BaseApi.reducer,
-    AuthSlie: AuthSlice,
+    AuthSlice: AuthSlice,
   },
 
   middleware: (getDefaultMiddleware) =>
