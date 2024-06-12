@@ -8,6 +8,7 @@ import { Months } from "./Mockdata/months";
 import { useState } from "react";
 import filterIcon from "../../assets/svgs/svgIcons/DashboardIcons/filterIcon.svg";
 
+
 function UpcomingPayments() {
   const [openPaymentModal, setOpenPaymentModal] = useState(false);
   return (
@@ -68,7 +69,6 @@ function UpcomingPayments() {
               }
             />
           </div>
-
           <div className="text-right px-[15px] pb-3">
             <Button
               className={
@@ -79,11 +79,11 @@ function UpcomingPayments() {
           </div>
         </div>
 
-        <div className="flex space-x-3 mt-0 items-center p-4 border-b">
+        <div className="flex space-x-5 mt-0 items-center p-4 border-b">
           <div>
             <img className="w-[30px]" src={estateBillIcon} alt="logo" />
           </div>
-          <div className="space-y-1 text-sm">
+          <div className="space-y-2 text-sm">
             <p className="font-bold">Estate Bill</p>
             <p>Diamond Estate phase 3 dues</p>
             <div className="flex space-x-3">
@@ -93,11 +93,11 @@ function UpcomingPayments() {
           </div>
         </div>
 
-        <div className="flex space-x-3 items-center p-4 border-b">
+        <div className="flex space-x-5 items-center p-4 border-b">
           <div>
             <img className="w-[30px]" src={serviceChargeIcon} alt="logo" />
           </div>
-          <div className="space-y-1 text-sm">
+          <div className="space-y-2 text-sm">
             <p className="font-bold">Service Charge</p>
             <p>Apartment service charge</p>
             <div className="flex space-x-3">
@@ -107,11 +107,11 @@ function UpcomingPayments() {
           </div>
         </div>
 
-        <div className="flex space-x-3 items-center p-4 border-b">
+        <div className="flex space-x-5 items-center p-4 border-b">
           <div>
             <img className="w-[30px] h-[30px]" src={rentIcon} alt="logo" />
           </div>
-          <div className="space-y-1 text-sm">
+          <div className="space-y-2 text-sm">
             <p className="font-bold">Rent</p>
             <p>Office rent for 2024</p>
             <div className="flex space-x-3">
@@ -126,7 +126,7 @@ function UpcomingPayments() {
       {/* modal */}
       <Modal isOpened={openPaymentModal} toggleModel={setOpenPaymentModal}>
         <div className="text-left space-y-6 px-3">
-          <h1 className="text-left font-bold text-[32px]">Estate Bill</h1>
+          <h1 className="text-left font-bold text-[30px]">Estate Bill</h1>
           <p className="bg-[#C4C4C4] px-4 py-2 rounded">{"Diamond estate"}</p>
 
           <div className="space-y-4">

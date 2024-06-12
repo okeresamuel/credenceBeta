@@ -97,51 +97,77 @@ function ForgotPassword() {
             </div>
 
             {/* Password field */}
-            <div className="pb-3 text-black">
-              <input
-                {...register("password", {
-                  required: {
-                    value: true,
-                    message: "Password is missing",
-                  },
-                  pattern: {
-                    value:
-                      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?;.^&#])[A-Za-z\d@$!%.*?;^&#]{8,30}$/,
-                    message:
-                      "Password should not be less than 8 characters, should contain at least 1 uppercase letter, 1 lowercase letter, digits [0-9] special characters (@$.!%*?;^&#)",
-                  },
-                })}
-                className={`${
-                  errors.password?.message
-                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                    : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                }`}
-                type="password"
-                placeholder="New Password"
-              />
+            <div className="pb-3">
+              <div className="text-black flex">
+                <span className="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300 rounded-s-md">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-4 h-4"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M0 8a4 4 0 0 1 7.465-2H14a.5.5 0 0 1 .354.146l1.5 1.5a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0L13 9.207l-.646.647a.5.5 0 0 1-.708 0L11 9.207l-.646.647a.5.5 0 0 1-.708 0L9 9.207l-.646.647A.5.5 0 0 1 8 10h-.535A4 4 0 0 1 0 8m4-3a3 3 0 1 0 2.712 4.285A.5.5 0 0 1 7.163 9h.63l.853-.854a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.793-.793-1-1h-6.63a.5.5 0 0 1-.451-.285A3 3 0 0 0 4 5" />
+                    <path d="M4 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+                  </svg>
+                </span>
+                <input
+                  {...register("password", {
+                    required: {
+                      value: true,
+                      message: "Password is missing",
+                    },
+                    pattern: {
+                      value:
+                        /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?;.^&#])[A-Za-z\d@$!%.*?;^&#]{8,30}$/,
+                      message:
+                        "Password should not be less than 8 characters, should contain at least 1 uppercase letter, 1 lowercase letter, digits [0-9] special characters (@$.!%*?;^&#)",
+                    },
+                  })}
+                  className={`${
+                    errors.password?.message
+                      ? "border-[red] border block w-full rounded-r-md px-3 py-2 focus:outline-none appearance-none"
+                      : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-r-md px-3 py-2 focus:outline-none appearance-none"
+                  }`}
+                  type="password"
+                  placeholder="New Password"
+                />
+              </div>
               <p className="text-[red]">{errors.password?.message}</p>
             </div>
 
             {/* confirm password field */}
-            <div className="pb-3 text-black">
-              <input
-                {...register("passwordConfirm", {
-                  required: {
-                    value: true,
-                    message: "Confirm Password",
-                  },
-                  validate: (value) =>
-                    value === watch("password") || "Passwords do not match",
-                })}
-                className={`${
-                  errors.passwordConfirm?.message
-                    ? "border-[red] border block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                    : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-md px-3 py-2 focus:outline-none appearance-none"
-                }`}
-                type="password"
-                placeholder="Confirm Password"
-                name="passwordConfirm"
-              />
+            <div className="pb-3">
+              <div className="text-black flex">
+                <span className="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-e-0 border-gray-300 rounded-s-md">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-4 h-4"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M0 8a4 4 0 0 1 7.465-2H14a.5.5 0 0 1 .354.146l1.5 1.5a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0L13 9.207l-.646.647a.5.5 0 0 1-.708 0L11 9.207l-.646.647a.5.5 0 0 1-.708 0L9 9.207l-.646.647A.5.5 0 0 1 8 10h-.535A4 4 0 0 1 0 8m4-3a3 3 0 1 0 2.712 4.285A.5.5 0 0 1 7.163 9h.63l.853-.854a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.793-.793-1-1h-6.63a.5.5 0 0 1-.451-.285A3 3 0 0 0 4 5" />
+                    <path d="M4 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+                  </svg>
+                </span>
+                <input
+                  {...register("passwordConfirm", {
+                    required: {
+                      value: true,
+                      message: "Confirm Password",
+                    },
+                    validate: (value) =>
+                      value === watch("password") || "Passwords do not match",
+                  })}
+                  className={`${
+                    errors.passwordConfirm?.message
+                      ? "border-[red] border block w-full rounded-r-md px-3 py-2 focus:outline-none appearance-none"
+                      : "focus:border-blue-500 border border-[#cacaca] block w-full rounded-r-md px-3 py-2 focus:outline-none appearance-none"
+                  }`}
+                  type="password"
+                  placeholder="Confirm Password"
+                  name="passwordConfirm"
+                />
+              </div>
               <p className="text-[red]">{errors.passwordConfirm?.message}</p>
             </div>
 

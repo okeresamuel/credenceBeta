@@ -7,6 +7,7 @@ import {
 import Button from "../../Components/Button/button";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import GetUserProperty from "./Components/GetUserProperty";
 
 function VerifyProperty() {
   const {
@@ -164,37 +165,13 @@ function VerifyProperty() {
       <FileUpload handleChange={handleChange} name={"images"} />
 
       <div className={"mb-3"}>
-        <p className="text-[red] mb-2">{errors.propertyType?.message}</p>
-        <select
-          id="small"
-          name="propertyType"
-          {...register("propertyType", {
-            required: {
-              value: true,
-              message: "Property type is missing",
-            },
-            onChange: (event) => {
-              setPropertyType(event.target.value);
-            },
-          })}
-          className={`${
-            errors.propertyType?.message
-              ? "border-[red] block w-full px-3 py-2 text-sm  border text-black rounded-lg bg-white outline-none dark:border-gray-600 dark:placeholder-gray-400  dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              : "border-gray-300 block w-full px-3 py-2 text-sm text-black border rounded-lg bg-white outline-none dark:border-gray-600 dark:placeholder-gray-400  dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          }`}
-        >
-          <option value={""}>Property Type</option>
-          {data?.data?.properties?.map((property) => {
-            return (
-              <option
-                key={property._id}
-                value={`${property.propertyType}|${property._id}`}
-              >
-                {property.propertyType}
-              </option>
-            );
-          })}
-        </select>
+        <GetUserProperty
+          register={register}
+          errors={errors}
+          setPropertyType={setPropertyType}
+          data={data}
+          propertyPlaceholder={"PropertyType"}
+        />
       </div>
 
       <div className="w-[100%] text-center">

@@ -20,6 +20,8 @@ export const authSlice = createSlice({
       state.userDetails = {};
     },
   },
+
+  
 });
 
 export default authSlice.reducer;

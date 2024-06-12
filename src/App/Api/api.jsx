@@ -16,7 +16,7 @@ const baseQuery = fetchBaseQuery({
 
 const baseQueryReauth = async (args, api, extraOptions) => {
   let result = await baseQuery(args, api, extraOptions);
-  if (result?.error?.status === 401) {
+  if (result?.error?.status === 402) {
     const refreshToken = await baseQuery("/refresh", api, extraOptions);
     if (refreshToken.data) {
       api.dispatch(setCredentials(refreshToken.data));
@@ -34,5 +34,6 @@ const baseQueryReauth = async (args, api, extraOptions) => {
 export const BaseApi = createApi({
   reducerPath: "BaseApi",
   baseQuery: baseQueryReauth,
+  tagTypes: ["Property"],
   endpoints: () => ({}),
 });

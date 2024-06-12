@@ -1,10 +1,7 @@
 import Button from "../../Components/Button/button";
 import { notifications } from "./Mockdata/notifications";
-import { useLocation } from "react-router-dom";
 
 function Notifications() {
-  const location = useLocation();
-
   return (
     <div
       className={`bg-[#FFFFFF] sm:hidden space-y-4 w-[22vw] pl-4 pt-4 sticky top-0 rounded-xl h-max`}

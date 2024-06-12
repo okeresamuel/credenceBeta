@@ -18,6 +18,7 @@ function PropertyOwners() {
   return (
     <div className="bg-white rounded-lg space-y-5">
       {isLoading && <Loader />}
+      {data?.data?.length === 0 && <p>Yikes! We have 0 (zero) property owners to show on credence!</p> }
       {isError && <p>An Error occured while trying to fetch data</p>}
       {data?.data?.map((data, index) => {
         return (
@@ -34,7 +35,9 @@ function PropertyOwners() {
               <Button
                 onClick={() => {
                   dispatch(setPropertyOwner(data));
-                  navigate("/dashboard/admin/propertyOwner/info");
+                  navigate(`/admin/propertyowner/info`, {
+                    state: { property:data?.property },
+                  });
                 }}
                 className={`${
                   data.isVerified === true

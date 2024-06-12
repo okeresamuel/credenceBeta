@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @layer {
   /* width */
   ::-webkit-scrollbar {
@@ -34,6 +30,18 @@
     clip-path: inset(0 3ch 0 0);
     animation: l 1s steps(4) infinite;
   }
+
+  /* Remove up and down arrow in number input */
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+
+  input[type="date"] {
+    background-color: transparent; /* Change to your desired background color */
+  color: #000000; /* Change text color to your desired color */
+  }
+  
 
   /* clip path animation */
   @keyframes l {

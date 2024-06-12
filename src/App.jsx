@@ -6,7 +6,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import Loader from "./Components/Loader/AppLoader";
 import PrivateRoutes from "./layouts/protectedRoutes/privateRoutes";
 import PublicRoutes from "./layouts/protectedRoutes/publicRoutes";
-import { Fallback } from "./Pages/Errorpages/ErrorBoundaryFallback";
+import { Fallback } from "./Errorpages/ErrorBoundaryFallback";
 
 // Private pages
 const Dashboard = lazy(() => import("./Pages/Dashboard/dashboard"));
@@ -18,9 +18,13 @@ const TransactionHistory = lazy(() =>
   import("./Pages/Dashboard/transactionHistory")
 );
 const VerifyProperty = lazy(() => import("./Pages/Dashboard/verifyProperty"));
-const Admin = lazy(() => import("./Pages/AdminPanel/Admin"));
-const PropertyOwnerDetailsPage = lazy(() =>
-  import("./Pages/AdminPanel/PropertyOwners/PropertyOwnersInfo")
+const Admin = lazy(() => import("./Pages/AdminPanel/AdminHeader"));
+const PropertyDetailsPage = lazy(() =>
+  import("./Pages/AdminPanel/PropertyOwners/propertyDetails")
+);
+const CreateBill = lazy(() => import("./Pages/Dashboard/createBill"));
+const PropertyOwnerInfoPage = lazy(() =>
+  import("./Pages/AdminPanel/PropertyOwners/propertyOwnersInfo")
 );
 
 // Public pages
@@ -46,7 +50,7 @@ const WaitListNotification = lazy(() =>
 const ResetPassword = lazy(() =>
   import("./Pages/Auth/ResetPassword/resetPassword")
 );
-const PageNotFound = lazy(() => import("./Pages/Errorpages/pageNotFound"));
+const PageNotFound = lazy(() => import("./Errorpages/pageNotFound"));
 
 function App() {
   return (
@@ -54,7 +58,7 @@ function App() {
       <ErrorBoundary FallbackComponent={Fallback}>
         <Suspense fallback={<Loader />}>
           <Routes>
-            {/* public */}
+            {/* public routes */}
             <Route element={<PublicRoutes />}>
               <Route path="/" element={<LandingPage />} />
               <Route path="/waitlist" element={<WaitList />} />
@@ -88,24 +92,37 @@ function App() {
               <Route element={<Dashboard />}>
                 <Route
                   path="/dashboard/overview"
-                  element={<TransactionHistory />}
+                  element={
+                    <TransactionHistory
+                      billName={["Paid Bills", "Pending Bills"]}
+                    />
+                  }
                 />
                 <Route
                   path="/dashboard/wallet"
-                  element={<TransactionHistory />}
+                  element={
+                    <TransactionHistory
+                      billName={["Created Bills", "Transaction History"]}
+                    />
+                  }
                 />
+                <Route path="/dashboard/createbill" element={<CreateBill />} />
                 <Route path="/dashboard/pay" element={<UpcomingPayments />} />
                 <Route path="/dashboard/settings" element={<Settings />} />
                 <Route
                   path="/dashboard/verifyproperty"
                   element={<VerifyProperty />}
                 />
-                <Route path="/dashboard/admin" element={<Admin />} />
-                <Route
-                  path="/dashboard/admin/propertyOwner/info"
-                  element={<PropertyOwnerDetailsPage />}
-                />
               </Route>
+              <Route path="/admin" element={<Admin />} />
+              <Route
+                path="/admin/propertyowner/info"
+                element={<PropertyOwnerInfoPage />}
+              />
+              <Route
+                path="/admin/propertyowner/info/propertydetails"
+                element={<PropertyDetailsPage />}
+              />
             </Route>
 
             <Route path="*" element={<PageNotFound />} />
